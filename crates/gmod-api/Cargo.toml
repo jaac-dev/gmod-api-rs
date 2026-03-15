@@ -1,0 +1,16 @@
+[package]
+name = "gmod-api"
+version = "0.0.0-INDEV"
+edition = "2024"
+authors = ["Jack McCally"]
+
+[dependencies]
+thiserror = "2.0.18"
+gmod-api-macros = { path = "../gmod-api-macros" }
+
+[target."cfg(windows)".dependencies]
+windows = { version = "0.62.2", features = ["Win32_System_LibraryLoader"] }
+windows-strings = "0.5.1"
+
+[target."cfg(linux)".dependencies]
+libc = "0.2"
